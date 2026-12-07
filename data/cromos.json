@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": "2",
+  "revision": "3",
   "stickers": [
     {
       "stickerId": "BTS-001",
       "name": "Cromo 1",
       "description": "",
-      "image": "assets/cromos/bts-001.webp",
+      "image": "",
       "category": "",
       "memberId": "",
       "albumId": "",

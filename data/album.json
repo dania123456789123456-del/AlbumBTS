@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2",
+  "revision": "3",
   "album": {
     "title": "BTS Purple Universe",
     "subtitle": "",
@@ -34,19 +34,6 @@
         "src": "assets/fondos/pagina-nueva-fondo.webp"
       },
       "layers": [
-        {
-          "type": "slot",
-          "sticker": "BTS-001",
-          "x": 8.84,
-          "y": 30.96,
-          "w": 30,
-          "h": 33,
-          "r": 0,
-          "shape": "rect",
-          "radius": 3,
-          "z": 1,
-          "opacity": 1
-        },
         {
           "type": "image",
           "src": "assets/decoraciones/texto-bts.png",
@@ -118,6 +105,19 @@
           "z": 3,
           "opacity": 1,
           "r": 0
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-001",
+          "x": 7.95,
+          "y": 33.12,
+          "w": 34,
+          "h": 37.4,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 4,
+          "opacity": 1
         }
       ]
     }
