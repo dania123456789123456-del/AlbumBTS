@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "revision": "2",
+  "revision": "3",
   "album": {
     "title": "BTS Purple Universe",
     "subtitle": "",
     "collectionName": "Colección Borahae",
     "edition": "Edición n.º 001",
     "pageAspect": 0.75,
-    "slotMark": "",
+    "slotMark": "assets/decoraciones/1000836094.jpg",
     "coverImage": "",
     "welcomeMessage": "",
     "completionMessage": "",
@@ -29,8 +29,9 @@
       "sectionId": "integrantes",
       "title": "Página 1",
       "background": {
-        "type": "color",
-        "color": "#f3ecff"
+        "type": "image",
+        "color": "#f3ecff",
+        "src": "assets/fondos/1000834977.webp"
       },
       "layers": [
         {
@@ -38,8 +39,8 @@
           "src": "assets/audio/trip.mp3",
           "icon": "",
           "label": "",
-          "x": 40,
-          "y": 40,
+          "x": 40.21,
+          "y": 44,
           "w": 16,
           "h": 12,
           "shape": "circle",
@@ -49,6 +50,90 @@
           "z": 1,
           "opacity": 1,
           "r": 0
+        },
+        {
+          "type": "image",
+          "src": "assets/decoraciones/texto-bts.png",
+          "x": 31.4,
+          "y": 2.78,
+          "w": 37.21,
+          "h": 12.5,
+          "flipX": false,
+          "editor": {
+            "kind": "text",
+            "text": "BTS",
+            "font": "Fnz0pbz9 Biscuit Crab",
+            "size": 160,
+            "bold": false,
+            "italic": false,
+            "color": "#bb25e8",
+            "gradient": false,
+            "color2": "#f6b7de",
+            "strokeW": 8,
+            "strokeColor": "#ffffff",
+            "shadowColor": "#00000088",
+            "shadowBlur": 10,
+            "shadowX": 4,
+            "shadowY": 6,
+            "align": "center",
+            "lineHeight": 1.1,
+            "spacing": 0
+          },
+          "z": 2,
+          "opacity": 1,
+          "r": 0
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-NUEVO-001",
+          "x": 5.83,
+          "y": 17,
+          "w": 30,
+          "h": 33,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 14,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-NUEVO-002",
+          "x": 65.32,
+          "y": 19.69,
+          "w": 30,
+          "h": 33,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 16,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-NUEVO-003",
+          "x": 4.53,
+          "y": 54.96,
+          "w": 30,
+          "h": 33,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 19,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-NUEVO-004",
+          "x": 54.13,
+          "y": 63.4,
+          "w": 30,
+          "h": 33,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 23,
+          "opacity": 1
         }
       ]
     }

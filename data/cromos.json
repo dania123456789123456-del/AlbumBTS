@@ -1,6 +1,63 @@
 {
   "schemaVersion": 1,
-  "revision": "2",
-  "stickers": [],
+  "revision": "3",
+  "stickers": [
+    {
+      "stickerId": "BTS-NUEVO-001",
+      "name": "Cromo 1",
+      "description": "",
+      "image": "assets/cromos/1000835161.webp",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 1,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-NUEVO-002",
+      "name": "Cromo 2",
+      "description": "",
+      "image": "assets/cromos/1000835088.webp",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 2,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-NUEVO-003",
+      "name": "Cromo 3",
+      "description": "",
+      "image": "assets/cromos/1000753535.webp",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 3,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-NUEVO-004",
+      "name": "Cromo 4",
+      "description": "",
+      "image": "assets/cromos/1000834978.webp",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 4,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    }
+  ],
   "puzzles": []
 }
