@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": "4",
+  "revision": "2",
   "stickers": [
     {
-      "stickerId": "BTS-NUEVO-001",
-      "name": "Cromo 1",
+      "stickerId": "BTS-001",
+      "name": "001",
       "description": "",
       "image": "assets/cromos/1000836094.jpg",
       "category": "",
@@ -13,14 +13,14 @@
       "tourId": "",
       "number": 1,
       "rarity": "normal",
-      "finish": "",
+      "finish": "holografico",
       "available": true
     },
     {
-      "stickerId": "BTS-NUEVO-002",
-      "name": "Cromo 2",
+      "stickerId": "BTS-002",
+      "name": "002",
       "description": "",
-      "image": "assets/cromos/1000835088.webp",
+      "image": "assets/cromos/1000833742.png",
       "category": "",
       "memberId": "",
       "albumId": "",
@@ -28,34 +28,6 @@
       "number": 2,
       "rarity": "normal",
       "finish": "",
-      "available": true
-    },
-    {
-      "stickerId": "BTS-NUEVO-003",
-      "name": "Cromo 3",
-      "description": "",
-      "image": "assets/cromos/1000753535.webp",
-      "category": "",
-      "memberId": "",
-      "albumId": "",
-      "tourId": "",
-      "number": 3,
-      "rarity": "normal",
-      "finish": "",
-      "available": true
-    },
-    {
-      "stickerId": "BTS-NUEVO-004",
-      "name": "Cromo 4",
-      "description": "",
-      "image": "assets/cromos/1000834978.webp",
-      "category": "",
-      "memberId": "",
-      "albumId": "",
-      "tourId": "",
-      "number": 4,
-      "rarity": "normal",
-      "finish": "brillante",
       "available": true
     }
   ],
