@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "6",
+  "revision": "7",
   "stickers": [
     {
       "stickerId": "BTS-001",
@@ -13,7 +13,7 @@
       "tourId": "",
       "number": 1,
       "rarity": "normal",
-      "finish": "brillante",
+      "finish": "",
       "available": true
     },
     {
@@ -34,7 +34,7 @@
       "stickerId": "BTS-003",
       "name": "Cromo 3",
       "description": "",
-      "image": "",
+      "image": "assets/cromos/1000754533.jpg",
       "category": "",
       "memberId": "",
       "albumId": "",
@@ -54,20 +54,6 @@
       "albumId": "",
       "tourId": "",
       "number": 4,
-      "rarity": "normal",
-      "finish": "",
-      "available": true
-    },
-    {
-      "stickerId": "BTS-005",
-      "name": "Cromo 5",
-      "description": "",
-      "image": "",
-      "category": "",
-      "memberId": "",
-      "albumId": "",
-      "tourId": "",
-      "number": 5,
       "rarity": "normal",
       "finish": "",
       "available": true
