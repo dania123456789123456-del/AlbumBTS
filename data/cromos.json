@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "3",
+  "revision": "4",
   "stickers": [
     {
       "stickerId": "BTS-001",
@@ -14,6 +14,62 @@
       "number": 1,
       "rarity": "normal",
       "finish": "brillante",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-002",
+      "name": "Cromo 2",
+      "description": "",
+      "image": "",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 2,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-003",
+      "name": "Cromo 3",
+      "description": "",
+      "image": "",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 3,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-004",
+      "name": "Cromo 4",
+      "description": "",
+      "image": "",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 4,
+      "rarity": "normal",
+      "finish": "",
+      "available": true
+    },
+    {
+      "stickerId": "BTS-005",
+      "name": "Cromo 5",
+      "description": "",
+      "image": "",
+      "category": "",
+      "memberId": "",
+      "albumId": "",
+      "tourId": "",
+      "number": 5,
+      "rarity": "normal",
+      "finish": "",
       "available": true
     }
   ],

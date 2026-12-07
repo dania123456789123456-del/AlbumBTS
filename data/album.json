@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "3",
+  "revision": "4",
   "album": {
     "title": "BTS Purple Universe",
     "subtitle": "",
@@ -109,14 +109,66 @@
         {
           "type": "slot",
           "sticker": "BTS-001",
-          "x": 7.95,
-          "y": 33.12,
+          "x": 4.28,
+          "y": 26.77,
           "w": 34,
           "h": 37.4,
           "r": 0,
           "shape": "rect",
           "radius": 3,
           "z": 4,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-002",
+          "x": 52.6,
+          "y": 23.83,
+          "w": 24.76,
+          "h": 21.18,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 5,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-003",
+          "x": 56.11,
+          "y": 50,
+          "w": 36.34,
+          "h": 14.02,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 7,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-004",
+          "x": 7.58,
+          "y": 70.85,
+          "w": 26.89,
+          "h": 23.14,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 10,
+          "opacity": 1
+        },
+        {
+          "type": "slot",
+          "sticker": "BTS-005",
+          "x": 50,
+          "y": 68.4,
+          "w": 37.46,
+          "h": 26.38,
+          "r": 0,
+          "shape": "rect",
+          "radius": 3,
+          "z": 14,
           "opacity": 1
         }
       ]
