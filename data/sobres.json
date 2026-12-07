@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "revision": "1",
+  "welcomePacks": {
+    "clasico": 3,
+    "morado": 1,
+    "holografico": 0,
+    "limitado": 0
+  },
+  "types": [
+    {
+      "packId": "clasico",
+      "name": "Clásico",
+      "description": "El comienzo de nuevos recuerdos",
+      "image": "",
+      "count": 5,
+      "rewardWeight": 70,
+      "probabilities": {
+        "normal": 70,
+        "especial": 18,
+        "raro": 8,
+        "epico": 3,
+        "legendario": 1
+      }
+    },
+    {
+      "packId": "morado",
+      "name": "Morado especial",
+      "description": "Un poquito más de magia",
+      "image": "",
+      "count": 5,
+      "rewardWeight": 20,
+      "probabilities": {
+        "normal": 40,
+        "especial": 30,
+        "raro": 18,
+        "epico": 9,
+        "legendario": 3
+      }
+    },
+    {
+      "packId": "holografico",
+      "name": "Holográfico",
+      "description": "Estrellas que brillan diferente",
+      "image": "",
+      "count": 5,
+      "rewardWeight": 8,
+      "probabilities": {
+        "normal": 10,
+        "especial": 30,
+        "raro": 30,
+        "epico": 20,
+        "legendario": 10
+      }
+    },
+    {
+      "packId": "limitado",
+      "name": "Edición limitada",
+      "description": "Para guardar como un tesoro",
+      "image": "",
+      "count": 5,
+      "rewardWeight": 2,
+      "probabilities": {
+        "normal": 0,
+        "especial": 10,
+        "raro": 30,
+        "epico": 35,
+        "legendario": 25
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "revision",
+    "stickers",
+    "puzzles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "type": "string"
+    },
+    "stickers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "stickerId",
+          "name",
+          "rarity",
+          "number"
+        ],
+        "properties": {
+          "stickerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "rarity": {
+            "enum": [
+              "normal",
+              "especial",
+              "raro",
+              "epico",
+              "legendario"
+            ]
+          },
+          "number": {
+            "type": "integer"
+          },
+          "image": {
+            "type": "string"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "pieceIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      }
+    },
+    "puzzles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "puzzleId",
+          "pieces",
+          "orientation",
+          "aspect",
+          "stickerIds"
+        ],
+        "properties": {
+          "puzzleId": {
+            "type": "string"
+          },
+          "pieces": {
+            "enum": [
+              4,
+              6
+            ]
+          },
+          "orientation": {
+            "enum": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "aspect": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stickerIds": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 6,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

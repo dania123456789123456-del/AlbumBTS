@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "revision",
+    "album",
+    "sections",
+    "members",
+    "pages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "type": "string"
+    },
+    "album": {
+      "type": "object",
+      "required": [
+        "title",
+        "pageAspect"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "pageAspect": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sectionId",
+          "title"
+        ]
+      }
+    },
+    "members": {
+      "type": "array"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pageId",
+          "sectionId",
+          "title"
+        ],
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sectionId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "w": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "h": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "r": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "src": {
+                  "type": "string"
+                },
+                "sticker": {
+                  "type": "string"
+                },
+                "puzzleId": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "flipX": {
+                  "type": "boolean"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "loop": {
+                  "type": "boolean"
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

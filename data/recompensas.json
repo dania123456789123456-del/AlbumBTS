@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "revision": "1",
+  "rules": [
+    {
+      "rewardId": "memoria-10-min",
+      "gameId": "memoria",
+      "minSeconds": 600,
+      "packId": "clasico",
+      "quantity": 1,
+      "dailyLimit": 1
+    }
+  ]
+}
