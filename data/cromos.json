@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": "3",
+  "revision": "4",
   "stickers": [
     {
       "stickerId": "BTS-NUEVO-001",
       "name": "Cromo 1",
       "description": "",
-      "image": "assets/cromos/1000835161.webp",
+      "image": "assets/cromos/1000836094.jpg",
       "category": "",
       "memberId": "",
       "albumId": "",
@@ -55,7 +55,7 @@
       "tourId": "",
       "number": 4,
       "rarity": "normal",
-      "finish": "",
+      "finish": "brillante",
       "available": true
     }
   ],

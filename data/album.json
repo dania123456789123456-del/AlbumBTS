@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "3",
+  "revision": "4",
   "album": {
     "title": "BTS Purple Universe",
     "subtitle": "",
@@ -86,8 +86,8 @@
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-001",
-          "x": 5.83,
-          "y": 17,
+          "x": 4.45,
+          "y": 17.72,
           "w": 30,
           "h": 33,
           "r": 0,
