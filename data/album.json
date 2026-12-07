@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026.12.1",
+  "revision": "2026-12-07T10:21:08.630Z",
   "album": {
     "title": "BTS",
     "subtitle": "PURPLE UNIVERSE",
@@ -10,7 +10,7 @@
     "slotMark": "",
     "homeUrl": "",
     "minigamesUrl": "minijuegos/demo.html",
-    "coverImage": "",
+    "coverImage": "assets/portadas/1000836094.jpg",
     "welcomeMessage": "Para ti, que encuentras magia en siete estrellas. Que este pequeño universo se llene de todos los recuerdos que te hacen sonreír.",
     "completionMessage": "Tu universo está completo. Gracias por guardar cada estrella.",
     "musicUrl": ""
@@ -2779,7 +2779,11 @@
           "h": 40,
           "z": 10
         }
-      ]
+      ],
+      "background": {
+        "type": "color",
+        "color": "#ffffff"
+      }
     },
     {
       "pageId": "FOTO-6-horizontal",
@@ -2816,7 +2820,11 @@
           "h": 40,
           "z": 10
         }
-      ]
+      ],
+      "background": {
+        "type": "color",
+        "color": "#ffffff"
+      }
     },
     {
       "pageId": "FOTO-4-vertical",
@@ -2853,7 +2861,11 @@
           "h": 56,
           "z": 10
         }
-      ]
+      ],
+      "background": {
+        "type": "color",
+        "color": "#ffffff"
+      }
     },
     {
       "pageId": "FOTO-6-vertical",
@@ -2890,7 +2902,11 @@
           "h": 56,
           "z": 10
         }
-      ]
+      ],
+      "background": {
+        "type": "color",
+        "color": "#ffffff"
+      }
     }
   ]
 }
