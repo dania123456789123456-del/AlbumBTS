@@ -4,30 +4,16 @@
   "stickers": [
     {
       "stickerId": "BTS-001",
-      "name": "001",
+      "name": "Cromo 1",
       "description": "",
-      "image": "assets/cromos/1000836094.jpg",
+      "image": "assets/cromos/bts-001.webp",
       "category": "",
       "memberId": "",
       "albumId": "",
       "tourId": "",
       "number": 1,
       "rarity": "normal",
-      "finish": "holografico",
-      "available": true
-    },
-    {
-      "stickerId": "BTS-002",
-      "name": "002",
-      "description": "",
-      "image": "assets/cromos/1000833742.png",
-      "category": "",
-      "memberId": "",
-      "albumId": "",
-      "tourId": "",
-      "number": 2,
-      "rarity": "normal",
-      "finish": "",
+      "finish": "brillante",
       "available": true
     }
   ],
