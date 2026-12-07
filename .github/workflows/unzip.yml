@@ -16,15 +16,21 @@ jobs:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
 
-      - name: Descomprimir archivo ZIP
+      - name: Limpiar repositorio y descomprimir nuevo ZIP
         run: |
-          unzip -o BTS.zip -d .
-          rm BTS.zip
+          if [ -f "BTS.zip" ]; then
+            find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' ! -name 'BTS.zip' -exec rm -rf {} +
+            unzip -o BTS.zip -d .
+            rm BTS.zip
+          else
+            echo "No se encontró el archivo BTS.zip"
+            exit 1
+          fi
 
       - name: Subir archivos descomprimidos
         run: |
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
-          git add .
-          git commit -m "Descomprimir BTS.zip" || exit 0
+          git add -A
+          git commit -m "Reemplazar proyecto con nuevo BTS.zip" || exit 0
           git push
