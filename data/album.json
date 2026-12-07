@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-07T10:21:08.630Z",
+  "revision": "2026-12-07T11:23:53.526Z",
   "album": {
     "title": "",
     "subtitle": "",
@@ -1219,46 +1219,10 @@
       "requiresSectionId": "",
       "layers": [
         {
-          "type": "text",
-          "text": "ÁLBUMES MUSICALES",
-          "font": "sans-serif",
-          "size": 2.05,
-          "color": "#836991",
-          "align": "left",
-          "x": 9,
-          "y": 7,
-          "w": 82,
-          "z": 2
-        },
-        {
-          "type": "text",
-          "text": "La banda sonora de tu vida",
-          "font": "Georgia",
-          "size": 6.3,
-          "color": "#482d5e",
-          "align": "left",
-          "x": 9,
-          "y": 12,
-          "w": 82,
-          "z": 2
-        },
-        {
-          "type": "text",
-          "text": "Cada figurita guarda un pedacito de tu universo.",
-          "font": "Georgia",
-          "size": 2.6,
-          "color": "#8d7794",
-          "align": "left",
-          "x": 9,
-          "y": 25,
-          "w": 77,
-          "z": 2
-        },
-        {
           "type": "slot",
           "sticker": "BTS-ALBUMES-045",
-          "x": 10,
-          "y": 34,
+          "x": 7.41,
+          "y": 30.91,
           "w": 36,
           "h": 25,
           "r": -2,
@@ -1301,6 +1265,38 @@
           "shape": "rect",
           "radius": 1,
           "z": 10
+        },
+        {
+          "type": "image",
+          "src": "assets/decoraciones/texto-los-prinsipal-es.png",
+          "x": 9.81,
+          "y": 8.87,
+          "w": 48.76,
+          "h": 10.02,
+          "flipX": false,
+          "editor": {
+            "kind": "text",
+            "text": "Los prinsipal es\nEfsss",
+            "font": "Georgia",
+            "size": 160,
+            "bold": false,
+            "italic": false,
+            "color": "#ffffff",
+            "gradient": false,
+            "color2": "#f6b7de",
+            "strokeW": 8,
+            "strokeColor": "#5b2da8",
+            "shadowColor": "#00000088",
+            "shadowBlur": 10,
+            "shadowX": 4,
+            "shadowY": 6,
+            "align": "center",
+            "lineHeight": 1.1,
+            "spacing": 0
+          },
+          "z": 11,
+          "opacity": 1,
+          "r": -10.5
         }
       ]
     },
