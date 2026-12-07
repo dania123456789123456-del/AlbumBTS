@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "revision": "4",
+  "revision": "5",
   "album": {
     "title": "BTS Purple Universe",
     "subtitle": "",
     "collectionName": "Colección Borahae",
     "edition": "Edición n.º 001",
     "pageAspect": 0.75,
-    "slotMark": "",
+    "slotMark": "assets/cromos/bts-001.webp",
     "coverImage": "",
     "welcomeMessage": "",
     "completionMessage": "",
