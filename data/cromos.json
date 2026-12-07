@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": "2026.12.1",
+  "revision": "2026-12-07T21:49:43.981Z",
   "stickers": [
     {
       "stickerId": "BTS-HISTORIA-001",
       "name": "Historia de BTS · 01",
       "description": "Añade aquí tu recuerdo favorito.",
-      "image": "",
+      "image": "assets/cromos/bts-historia-001.webp",
       "category": "historia",
       "memberId": "",
       "albumId": "",
