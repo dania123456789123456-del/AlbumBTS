@@ -44,7 +44,14 @@ El primer toque reproduce y el siguiente pausa; al terminar, el botón vuelve a 
 ## cromos.json
 `schemaVersion`, `revision`, `stickers[]`, `puzzles[]`.
 Cromo: `stickerId`, `name`, `description`, `image`, `category`, `memberId`, `albumId`, `tourId`, `number`, `rarity` (normal, especial, raro, epico, legendario), `finish`, `available`.
-Acabado es una etiqueta editable (holografico, metalizado, brillante, etc.); la interfaz proporciona un reflejo general, no animaciones independientes para todos los acabados.
+Acabado es una etiqueta editable. El visor deduce los efectos de `finish` y `rarity`, sin campos adicionales:
+- `holografico`: superficie arcoíris; `metalizado`: barrido plateado; `brillante`: reflejo diagonal suave.
+- `limitada`, `aniversario`, `concierto`: borde dorado y destellos; `animado`: pulso de luz; `integrante`: borde morado con acento derivado de `memberId`.
+- Rareza `normal`: sin efecto extra; `especial`: borde lavanda; `raro`: brillo plateado; `epico`: aura morado–rosa; `legendario`: aura dorada y partículas.
+- Los efectos aparecen solo en cromos obtenidos en colección/detalle/apertura, y solo pegados en las casillas. Los no obtenidos mantienen rastro, número y rareza, usando el `emptySrc` de una casilla cuando exista.
+- «Todos» incluye catálogo y cromos propios retirados del catálogo; «Me faltan» solo catálogo no obtenido. Los demás filtros muestran únicamente cromos propios correspondientes. «Pendientes» cuenta cromos del catálogo sin pegar; el porcentaje es de pegados.
+- El detalle permite inclinación al dedo o mouse; el libro abierto no. La portada cerrada admite una inclinación decorativa leve. No se puede escribir una animación arbitraria por JSON.
+- Las animaciones decorativas se pausan fuera de pantalla y detrás de paneles, con un máximo de ocho superficies activas. Movimiento reducido mantiene efectos estáticos, navegación inmediata, sin vuelo, confeti ni inclinación.
 Pieza: también `puzzleId` y `pieceIndex` base cero.
 Puzzle: `puzzleId`, `image`, `pieces` (4/6), `orientation` (horizontal/vertical), `aspect` (ancho/alto), `stickerIds[]` en orden por filas. Vertical: 2 columnas. Horizontal 6 piezas: 3 columnas; horizontal 4: 2. No espacios entre piezas pegadas. Sin foto se usa tarjeta de respaldo.
 
