@@ -34,8 +34,8 @@ El primer toque reproduce y el siguiente pausa; al terminar, el botón vuelve a 
 
 ### Qué no hace esta versión del editor/visor
 - No ejecuta HTML, JavaScript ni CSS arbitrario dentro de una capa; tampoco video, máscaras SVG `custom`, animaciones independientes por capa ni enlaces incrustados en texto.
-- Las capas de `audio` se colocan en páginas interiores, no en la portada. La portada conserva su composición fija y admite `coverImage`; no tiene un lienzo de capas.
-- Los brillos de página y portada son decoración fija del visor, siempre por encima visualmente, sin bloquear toques. No se configuran por JSON.
+- Las capas de `audio` se colocan en páginas interiores, no en la portada. La portada muestra únicamente `coverImage` a hoja completa (recorte proporcional), marco dorado y cuatro estrellas de esquina; sin imagen usa morado simple. Los metadatos de título, subtítulo, colección y edición se conservan, pero no se dibujan encima.
+- Los brillos de página siguen siendo decoración fija del visor. La portada no lleva barridos, reflejos ni inclinación; las luces ambientales están detrás del libro y se pueden desactivar en Configuración → Fondo animado (activado por defecto, también para respaldos anteriores). No se configuran por JSON.
 - No hay edición visual dentro del álbum: el editor externo debe escribir los JSON y subir los archivos. El álbum solo los dibuja.
 - No cambia reglas de inventario, copias, premios o sincronización al mover diseño. Los IDs de cromos y páginas deben permanecer estables.
 - No garantiza audio sin internet: los archivos de audio no se precargan con el shell offline. Prueba formatos, peso y reproducción en tus dispositivos.
@@ -50,8 +50,10 @@ Acabado es una etiqueta editable. El visor deduce los efectos de `finish` y `rar
 - Rareza `normal`: sin efecto extra; `especial`: borde lavanda; `raro`: brillo plateado; `epico`: aura morado–rosa; `legendario`: aura dorada y partículas.
 - Los efectos aparecen solo en cromos obtenidos en colección/detalle/apertura, y solo pegados en las casillas. Los no obtenidos mantienen rastro, número y rareza, usando el `emptySrc` de una casilla cuando exista.
 - «Todos» incluye catálogo y cromos propios retirados del catálogo; «Me faltan» solo catálogo no obtenido. Los demás filtros muestran únicamente cromos propios correspondientes. «Pendientes» cuenta cromos del catálogo sin pegar; el porcentaje es de pegados.
-- El detalle permite inclinación al dedo o mouse; el libro abierto no. La portada cerrada admite una inclinación decorativa leve. No se puede escribir una animación arbitraria por JSON.
+- El detalle permite inclinación al dedo o mouse; el libro abierto y la portada no. No se puede escribir una animación arbitraria por JSON.
 - Las animaciones decorativas se pausan fuera de pantalla y detrás de paneles, con un máximo de ocho superficies activas. Movimiento reducido mantiene efectos estáticos, navegación inmediata, sin vuelo, confeti ni inclinación.
+- Una casilla obtenida y sin pegar conserva todo su rastro y número y muestra un contorno dorado/lila, sin etiqueta de texto; el toque pega directamente con la animación existente. No obtenidas y pegadas no llevan este contorno. Movimiento reducido lo mantiene estático.
+- El fondo usa 36 luces pequeñas con movimiento de `transform` y `opacity`, sin desenfoque. Se pausa en pestañas ocultas, durante el giro y detrás de paneles; movimiento reducido deja cuatro estrellas fijas. La fluidez en teléfonos físicos requiere comprobación en esos dispositivos.
 Pieza: también `puzzleId` y `pieceIndex` base cero.
 Puzzle: `puzzleId`, `image`, `pieces` (4/6), `orientation` (horizontal/vertical), `aspect` (ancho/alto), `stickerIds[]` en orden por filas. Vertical: 2 columnas. Horizontal 6 piezas: 3 columnas; horizontal 4: 2. No espacios entre piezas pegadas. Sin foto se usa tarjeta de respaldo.
 
