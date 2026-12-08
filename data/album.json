@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-08T02:52:46.770Z",
+  "revision": "2026-12-08T03:30:25.338Z",
   "album": {
-    "title": "BTS",
-    "subtitle": "PURPLE UNIVERSE",
-    "collectionName": "Un universo de recuerdos",
+    "title": "",
+    "subtitle": "",
+    "collectionName": "",
     "edition": "01",
     "pageAspect": 0.75,
     "slotMark": "",
     "homeUrl": "",
     "minigamesUrl": "minijuegos/demo.html",
-    "coverImage": "",
+    "coverImage": "assets/portadas/bts-1.jpeg",
     "welcomeMessage": "Para ti, que encuentras magia en siete estrellas. Que este pequeño universo se llene de todos los recuerdos que te hacen sonreír.",
     "completionMessage": "Tu universo está completo. Gracias por guardar cada estrella.",
     "musicUrl": ""
