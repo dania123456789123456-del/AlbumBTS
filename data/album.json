@@ -1,123 +1,44 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-09T09:23:24.988Z",
+  "revision": "2",
   "album": {
-    "title": "",
+    "title": "BTS Purple Universe",
     "subtitle": "",
-    "collectionName": "",
-    "edition": "01",
+    "collectionName": "Colección Borahae",
+    "edition": "Edición n.º 001",
     "pageAspect": 0.75,
     "slotMark": "",
+    "coverImage": "",
+    "welcomeMessage": "",
+    "completionMessage": "",
     "homeUrl": "",
-    "minigamesUrl": "minijuegos/demo.html",
-    "coverImage": "assets/portadas/1000837046.jpg",
-    "welcomeMessage": "Para ti, que encuentras magia en siete estrellas. Que este pequeño universo se llene de todos los recuerdos que te hacen sonreír.",
-    "completionMessage": "Tu universo está completo. Gracias por guardar cada estrella.",
+    "minigamesUrl": "",
     "musicUrl": ""
   },
   "sections": [
     {
-      "sectionId": "historia",
-      "title": "Historia de BTS",
-      "subtitle": "El comienzo de todo"
+      "sectionId": "integrantes",
+      "title": "Los siete integrantes",
+      "subtitle": ""
     }
   ],
-  "members": [
-    {
-      "memberId": "rm",
-      "stageName": "RM",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    },
-    {
-      "memberId": "jin",
-      "stageName": "Jin",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    },
-    {
-      "memberId": "suga",
-      "stageName": "SUGA",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    },
-    {
-      "memberId": "jhope",
-      "stageName": "j-hope",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    },
-    {
-      "memberId": "jimin",
-      "stageName": "Jimin",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    },
-    {
-      "memberId": "v",
-      "stageName": "V",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    },
-    {
-      "memberId": "jungkook",
-      "stageName": "Jung Kook",
-      "fullName": "",
-      "image": "",
-      "biography": "",
-      "birthDate": "",
-      "activities": [],
-      "facts": [],
-      "projects": []
-    }
-  ],
+  "members": [],
   "pages": [
     {
-      "pageId": "historia-1",
-      "sectionId": "historia",
-      "title": "Historia de BTS",
+      "pageId": "pagina-1",
+      "sectionId": "integrantes",
+      "title": "Página 1",
       "background": {
         "type": "image",
-        "color": "#f7f0f9",
-        "src": "assets/fondos/historia-1-fondo.webp"
+        "color": "#f3ecff",
+        "src": "assets/fondos/pagina-1-fondo.webp"
       },
-      "requiresSectionId": "",
       "layers": [
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-001",
-          "x": 4.07,
-          "y": 33.8,
+          "x": 5.16,
+          "y": 35.7,
           "w": 26,
           "h": 28.6,
           "r": 0,
@@ -125,13 +46,13 @@
           "radius": 3,
           "z": 1,
           "opacity": 1,
-          "emptySrc": "assets/decoraciones/1000837799.png"
+          "emptySrc": "assets/decoraciones/1000837798.png"
         },
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-002",
-          "x": 35.57,
-          "y": 33.8,
+          "x": 37,
+          "y": 35.7,
           "w": 26,
           "h": 28.6,
           "r": 0,
@@ -139,14 +60,13 @@
           "radius": 3,
           "z": 3,
           "opacity": 1,
-          "shAlpha": 74,
-          "emptySrc": "assets/decoraciones/1000837799.png"
+          "emptySrc": "assets/decoraciones/1000837798.png"
         },
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-003",
-          "x": 67.07,
-          "y": 33.8,
+          "x": 68.11,
+          "y": 35.7,
           "w": 26,
           "h": 28.6,
           "r": 0,
@@ -154,13 +74,13 @@
           "radius": 3,
           "z": 6,
           "opacity": 1,
-          "emptySrc": "assets/decoraciones/1000837799.png"
+          "emptySrc": "assets/decoraciones/1000837798.png"
         },
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-004",
-          "x": 4.07,
-          "y": 65.4,
+          "x": 5.16,
+          "y": 67.3,
           "w": 26,
           "h": 28.6,
           "r": 0,
@@ -168,29 +88,29 @@
           "radius": 3,
           "z": 10,
           "opacity": 1,
-          "emptySrc": "assets/decoraciones/1000837799.png"
+          "emptySrc": "assets/decoraciones/1000837798.png"
         },
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-005",
-          "x": 39.94,
-          "y": 71.33,
-          "w": 46.06,
-          "h": 21.16,
+          "x": 47.34,
+          "y": 71.09,
+          "w": 40.98,
+          "h": 21.59,
           "r": 0,
           "shape": "rect",
           "radius": 3,
           "z": 15,
           "opacity": 1,
-          "emptySrc": "assets/decoraciones/1000837799.png"
+          "emptySrc": "assets/decoraciones/1000837798.png"
         },
         {
           "type": "image",
           "src": "assets/decoraciones/texto-bts.png",
-          "x": 31.04,
-          "y": 3.18,
-          "w": 37.92,
-          "h": 13.42,
+          "x": 29.12,
+          "y": 4.06,
+          "w": 41.77,
+          "h": 14.78,
           "flipX": false,
           "editor": {
             "kind": "text",
@@ -199,7 +119,7 @@
             "size": 160,
             "bold": false,
             "italic": false,
-            "color": "#c221d1",
+            "color": "#ab0fa8",
             "gradient": false,
             "color2": "#f6b7de",
             "strokeW": 8,
@@ -217,23 +137,6 @@
             "waves": 1.5
           },
           "z": 16,
-          "opacity": 1,
-          "r": 0
-        },
-        {
-          "type": "audio",
-          "src": "assets/audio/trip.mp3",
-          "icon": "",
-          "label": "",
-          "x": 64.6,
-          "y": 17.32,
-          "w": 16,
-          "h": 12,
-          "shape": "circle",
-          "radius": 0,
-          "loop": false,
-          "volume": 0.8,
-          "z": 17,
           "opacity": 1,
           "r": 0
         }
