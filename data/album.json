@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "3",
+  "revision": "4",
   "album": {
     "title": "BTS Purple Universe",
     "subtitle": "",
@@ -46,7 +46,7 @@
           "radius": 3,
           "z": 1,
           "opacity": 1,
-          "emptySrc": "assets/decoraciones/1000837800.png"
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "slot",
@@ -60,7 +60,7 @@
           "radius": 3,
           "z": 3,
           "opacity": 1,
-          "emptySrc": "assets/decoraciones/1000837800.png"
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "slot",

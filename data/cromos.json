@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "3",
+  "revision": "4",
   "stickers": [
     {
       "stickerId": "BTS-NUEVO-001",
@@ -34,7 +34,7 @@
       "stickerId": "BTS-NUEVO-003",
       "name": "Cromo 3",
       "description": "",
-      "image": "assets/cromos/1000836590.jpg",
+      "image": "assets/cromos/bts-nuevo-003.webp",
       "category": "",
       "memberId": "",
       "albumId": "",
@@ -48,7 +48,7 @@
       "stickerId": "BTS-NUEVO-004",
       "name": "Cromo 4",
       "description": "",
-      "image": "assets/cromos/1000836328.jpg",
+      "image": "assets/cromos/bts-nuevo-004-2.webp",
       "category": "",
       "memberId": "",
       "albumId": "",
