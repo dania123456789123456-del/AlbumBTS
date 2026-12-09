@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-08T05:08:22.816Z",
+  "revision": "2026-12-09T09:23:24.988Z",
   "album": {
     "title": "",
     "subtitle": "",
@@ -124,7 +124,8 @@
           "shape": "rect",
           "radius": 3,
           "z": 1,
-          "opacity": 1
+          "opacity": 1,
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "slot",
@@ -137,7 +138,9 @@
           "shape": "rect",
           "radius": 3,
           "z": 3,
-          "opacity": 1
+          "opacity": 1,
+          "shAlpha": 74,
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "slot",
@@ -150,7 +153,8 @@
           "shape": "rect",
           "radius": 3,
           "z": 6,
-          "opacity": 1
+          "opacity": 1,
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "slot",
@@ -163,20 +167,22 @@
           "shape": "rect",
           "radius": 3,
           "z": 10,
-          "opacity": 1
+          "opacity": 1,
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "slot",
           "sticker": "BTS-NUEVO-005",
-          "x": 35.57,
-          "y": 65.4,
-          "w": 26,
-          "h": 28.6,
+          "x": 39.94,
+          "y": 71.33,
+          "w": 46.06,
+          "h": 21.16,
           "r": 0,
           "shape": "rect",
           "radius": 3,
           "z": 15,
-          "opacity": 1
+          "opacity": 1,
+          "emptySrc": "assets/decoraciones/1000837799.png"
         },
         {
           "type": "image",
@@ -219,8 +225,8 @@
           "src": "assets/audio/trip.mp3",
           "icon": "",
           "label": "",
-          "x": 72.57,
-          "y": 74.21,
+          "x": 64.6,
+          "y": 17.32,
           "w": 16,
           "h": 12,
           "shape": "circle",

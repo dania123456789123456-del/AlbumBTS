@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-08T05:08:22.827Z",
+  "revision": "2026-12-09T09:23:24.997Z",
   "stickers": [
     {
       "stickerId": "BTS-NUEVO-001",
-      "name": "Cromo 1",
+      "name": "001",
       "description": "",
       "image": "assets/cromos/1000744946.jpg",
       "category": "",
@@ -12,13 +12,13 @@
       "albumId": "",
       "tourId": "",
       "number": 1,
-      "rarity": "normal",
-      "finish": "",
+      "rarity": "legendario",
+      "finish": "animado",
       "available": true
     },
     {
       "stickerId": "BTS-NUEVO-002",
-      "name": "Cromo 2",
+      "name": "002",
       "description": "",
       "image": "assets/cromos/bts-nuevo-002.webp",
       "category": "",
@@ -32,7 +32,7 @@
     },
     {
       "stickerId": "BTS-NUEVO-003",
-      "name": "Cromo 3",
+      "name": "003",
       "description": "",
       "image": "assets/cromos/bts-nuevo-003.webp",
       "category": "",
@@ -46,7 +46,7 @@
     },
     {
       "stickerId": "BTS-NUEVO-004",
-      "name": "Cromo 4",
+      "name": "004",
       "description": "",
       "image": "assets/cromos/bts-nuevo-004.webp",
       "category": "",
@@ -60,7 +60,7 @@
     },
     {
       "stickerId": "BTS-NUEVO-005",
-      "name": "Cromo 5",
+      "name": "005",
       "description": "",
       "image": "assets/cromos/bts-nuevo-005.webp",
       "category": "",
