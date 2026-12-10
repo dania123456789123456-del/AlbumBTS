@@ -29,6 +29,93 @@
         "pageAspect": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "backCoverImage": {
+          "type": "string",
+          "description": "Imagen opcional de contraportada (ruta relativa o https), object-fit cover."
+        },
+        "backCoverLayers": {
+          "type": "array",
+          "description": "Capas opcionales de contraportada: solo image, text y audio.",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "image",
+                  "text",
+                  "audio"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "w": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "h": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "r": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "src": {
+                "type": "string"
+              },
+              "sticker": {
+                "type": "string"
+              },
+              "puzzleId": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number"
+              },
+              "flipX": {
+                "type": "boolean"
+              },
+              "icon": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "loop": {
+                "type": "boolean"
+              },
+              "volume": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": true
+          }
         }
       }
     },
@@ -146,5 +233,37 @@
         }
       }
     }
-  }
+  },
+  "examples": [
+    {
+      "album": {
+        "backCoverImage": "assets/portadas/contraportada.webp",
+        "backCoverLayers": [
+          {
+            "type": "image",
+            "src": "assets/decoraciones/firma.png",
+            "x": 30,
+            "y": 70,
+            "w": 40,
+            "h": 12,
+            "r": 0,
+            "opacity": 1,
+            "z": 2
+          },
+          {
+            "type": "text",
+            "text": "Con amor, ARMY",
+            "font": "Georgia",
+            "size": 5,
+            "color": "#fff",
+            "align": "center",
+            "x": 10,
+            "y": 85,
+            "w": 80,
+            "z": 3
+          }
+        ]
+      }
+    }
+  ]
 }

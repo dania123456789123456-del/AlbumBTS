@@ -11,6 +11,13 @@ Objeto raíz: `schemaVersion`, `revision`, `album`, `sections[]`, `members[]`, `
 `members`: `memberId`, `stageName`, `fullName`, `image`, `biography`, `birthDate` (ISO), `activities[]`, `facts[]`, `projects[]`. Los textos vacíos no son información biográfica inventada. Para mostrarlos en una página, el editor crea capas de texto o imágenes.
 `pages`: `pageId`, `sectionId`, `title`, `background` (`type`: color/image, `color`, `src` opcional), `requiresSectionId` opcional, `layers[]`.
 
+### Contraportada editable
+- `album.backCoverImage` (opcional): ruta relativa o URL https. Se muestra a hoja completa (`object-fit: cover`) con el marco dorado y las cuatro estrellas encima. Vacío o ausente: se conserva el diseño morado con marco y estrellas.
+- `album.backCoverLayers` (opcional): lista de capas con el mismo formato que `layers` de una página (porcentajes, `r`, `opacity`, `z`), solo de tipo `image`, `text` y `audio`; los demás tipos se ignoran. Se dibujan sobre la imagen y debajo del marco. La contraportada no muestra ningún texto automático.
+```json
+"album":{"backCoverImage":"assets/portadas/contraportada.webp","backCoverLayers":[{"type":"image","src":"assets/decoraciones/firma.png","x":30,"y":70,"w":40,"h":12,"r":0,"opacity":1,"z":2},{"type":"text","text":"Con amor, ARMY","font":"Georgia","size":5,"color":"#fff","align":"center","x":10,"y":85,"w":80,"z":3}]}
+```
+
 ### Lienzo
 Coordenadas `x,y,w,h` en porcentaje de 0–100, no píxeles. `r` grados, `opacity` 0–1, `flipX` booleano, `z` orden ascendente. Ningún límite de capas. Sin capas se crea una distribución de respaldo con los primeros cromos de la categoría.
 - `image`: `src,x,y,w,h,r,opacity,flipX,z`. Conserva transparencia y proporción dentro del marco.
@@ -34,7 +41,8 @@ El primer toque reproduce y el siguiente pausa; al terminar, el botón vuelve a 
 
 ### Qué no hace esta versión del editor/visor
 - No ejecuta HTML, JavaScript ni CSS arbitrario dentro de una capa; tampoco video, máscaras SVG `custom`, animaciones independientes por capa ni enlaces incrustados en texto.
-- Las capas de `audio` se colocan en páginas interiores, no en la portada. La portada muestra únicamente `coverImage` a hoja completa (recorte proporcional), marco dorado y cuatro estrellas de esquina; sin imagen usa morado simple. Los metadatos de título, subtítulo, colección y edición se conservan, pero no se dibujan encima.
+- Las capas de `audio` se colocan en páginas interiores o en `backCoverLayers`, no en la portada. La portada muestra únicamente `coverImage` a hoja completa (recorte proporcional), marco dorado y cuatro estrellas de esquina; sin imagen usa morado simple. Los metadatos de título, subtítulo, colección y edición se conservan, pero no se dibujan encima.
+- El detalle, Mi colección y la apertura de sobres usan un fondo degradado con luz, viñeta y destellos discretos, teñido según la rareza (normal lila, especial turquesa, raro azul, épico morado–rosa, legendario dorado); la apertura usa cielo estrellado con rayos que se intensifican con épico o legendario. Se pausa en pestañas ocultas y queda estático con movimiento reducido. No se configura por JSON.
 - Los brillos de página siguen siendo decoración fija del visor. La portada no lleva barridos, reflejos ni inclinación; las luces ambientales están detrás del libro y se pueden desactivar en Configuración → Fondo animado (activado por defecto, también para respaldos anteriores). No se configuran por JSON.
 - No hay edición visual dentro del álbum: el editor externo debe escribir los JSON y subir los archivos. El álbum solo los dibuja.
 - No cambia reglas de inventario, copias, premios o sincronización al mover diseño. Los IDs de cromos y páginas deben permanecer estables.
