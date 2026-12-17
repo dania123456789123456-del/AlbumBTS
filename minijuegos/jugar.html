@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jugando · BTS Arcade</title>
+  <style>
+    :root { --bg: #12121a; --fg: #fff; --primary: oklch(.55 .18 308); --card: #1e1e2f; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--fg); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: var(--card); border-bottom: 2px solid var(--primary); gap: 8px; }
+    button { border: 0; background: var(--primary); color: #fff; padding: 9px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: 0.6; }
+    .wallet { display: flex; gap: 8px; font-size: 0.85rem; font-weight: bold; }
+    .badge { background: #2b2b40; padding: 6px 11px; border-radius: 16px; }
+    .ganado { color: #00e676; border: 1px solid #00e676; }
+    .total { color: #ffd700; border: 1px solid #ffd700; }
+    .emulator-wrapper { flex: 1; display: flex; justify-content: center; align-items: center; padding: 8px; }
+    #game-container { width: 100%; max-width: 800px; height: 100%; max-height: 600px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <button id="btn-cobrar">⬅ Guardar y volver</button>
+    <div class="wallet">
+      <div class="badge ganado">+<span id="sesion-coins">0</span> 🪙</div>
+      <div class="badge total">Álbum: <span id="album-coins">...</span> 🪙</div>
+    </div>
+  </div>
+
+  <div class="emulator-wrapper">
+    <div id="game-container"><div id="game"></div></div>
+  </div>
+
+  <script type="module">
+    import { BTSAlbum } from '../js/bts-api.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const romFile = params.get('rom') || 'tantr.gen';
+
+    const albumCoinsEl = document.getElementById('album-coins');
+    const sesionCoinsEl = document.getElementById('sesion-coins');
+    const btnCobrar = document.getElementById('btn-cobrar');
+
+    let monedasGanadas = 0;
+    const sessionId = 'arcade-' + romFile + '-' + Date.now();
+
+    try {
+      await BTSAlbum.getInventory();
+      const wallet = await BTSAlbum.getWallet();
+      albumCoinsEl.textContent = wallet.coins;
+    } catch (e) {
+      albumCoinsEl.textContent = '0';
+    }
+
+    let segundos = 0;
+    setInterval(() => {
+      if (window.EJS_emulator && window.EJS_emulator.gameManager) {
+        segundos++;
+        if (segundos % 30 === 0) {
+          monedasGanadas += 5;
+          sesionCoinsEl.textContent = monedasGanadas;
+        }
+      }
+    }, 1000);
+
+    btnCobrar.onclick = async () => {
+      btnCobrar.disabled = true;
+      btnCobrar.textContent = 'Guardando...';
+      try {
+        if (monedasGanadas > 0) {
+          await BTSAlbum.addCoins(monedasGanadas, {
+            source: 'arcade-' + romFile,
+            idempotencyKey: sessionId
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      window.location.href = 'index.html'; // Vuelve al menú de juegos
+    };
+  </script>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    window.EJS_player = '#game';
+    window.EJS_core = urlParams.get('core') || 'segaMD';
+    window.EJS_gameName = urlParams.get('nombre') || 'Arcade';
+    window.EJS_gameUrl = 'roms/' + (urlParams.get('rom') || 'tantr.gen');
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_startOnLoaded = true;
+    window.EJS_language = 'es-ES';
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+
+</body>
+</html>
