@@ -18,31 +18,18 @@
   <header>
     <div>
       <h2>Sala Arcade</h2>
-      <p>Monedas: <strong id="wallet-coins">...</strong> 🪙</p>
+      <p>Monedas: <strong id="wallet-coins">0</strong> 🪙</p>
     </div>
     <a class="btn" href="../index.html#/album">Ir al Álbum</a>
   </header>
 
   <div class="grid" id="lista-juegos"></div>
 
-  <script type="module">
-    import { BTSAlbum } from '../js/bts-api.js';
-
-    // AQUÍ AGREGAS TODOS LOS JUEGOS QUE QUIERAS:
+  <script>
+    // 1. Renderizar la lista de juegos de inmediato (sin depender de la API)
     const JUEGOS = [
-      { nombre: 'Puzzle & Action: Tant-R', consola: 'Sega Genesis', rom: 'tantr.gen', core: 'segaMD' },
-      // Ejemplo para cuando agregues más:
-      // { nombre: 'Super Mario World', consola: 'SNES', rom: 'mario.sfc', core: 'snes' },
-      // { nombre: 'Metal Slug', consola: 'Arcade', rom: 'mslug.zip', core: 'fbneo' }
+      { nombre: 'Puzzle & Action: Tant-R', consola: 'Sega Genesis', rom: 'tantr.gen', core: 'segaMD' }
     ];
-
-    try {
-      await BTSAlbum.getInventory();
-      const wallet = await BTSAlbum.getWallet();
-      document.getElementById('wallet-coins').textContent = wallet.coins;
-    } catch (e) {
-      document.getElementById('wallet-coins').textContent = '0';
-    }
 
     const contenedor = document.getElementById('lista-juegos');
     JUEGOS.forEach(juego => {
@@ -57,6 +44,21 @@
         </div>
       `;
     });
+  </script>
+
+  <script type="module">
+    // 2. Conectar con la billetera de BTSAlbum de forma segura
+    try {
+      const mod = await import('../js/bts-api.js');
+      const api = mod.BTSAlbum || mod.default || window.BTSAlbum;
+      if (api) {
+        if (api.getInventory) await api.getInventory();
+        const wallet = await api.getWallet();
+        document.getElementById('wallet-coins').textContent = wallet?.coins ?? 0;
+      }
+    } catch (e) {
+      console.warn('No se pudo leer la billetera:', e);
+    }
   </script>
 </body>
 </html>
