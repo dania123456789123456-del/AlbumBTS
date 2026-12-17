@@ -79,7 +79,6 @@
   <!-- Barra superior -->
   <div class="topbar">
     <div class="badge">Monedas: <span id="hub-coins">...</span> 🪙</div>
-    <button class="btn-fs" id="btn-fullscreen">⛶ Pantalla Completa</button>
   </div>
 
   <!-- Iconos / Botones flotantes -->
@@ -169,19 +168,7 @@
       character.rotation.y += (e.clientX - prevX) * 0.012;
       prevX = e.clientX;
     });
-
-    // Botón pantalla completa + horizontal
-    document.getElementById('btn-fullscreen').onclick = async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await document.documentElement.requestFullscreen();
-          if (screen.orientation?.lock) await screen.orientation.lock('landscape').catch(() => {});
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (e) {}
-    };
-
+    
     // Ajustar tamaño al girar pantalla
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
