@@ -72,7 +72,7 @@
 
     await cargarSaldo();
 
-    window.comprarSobre = async (costo, tipo, nombre, cantidad = 1) => {
+        window.comprarSobre = async (costo, tipo, nombre, cantidad = 1) => {
       if (!api) return;
       msgEl.textContent = 'Procesando compra...';
       try {
@@ -82,15 +82,30 @@
           return;
         }
         const txId = 'compra-' + Date.now();
-        // Descuenta monedas (pasando valor negativo) y agrega el sobre al álbum
-        await api.addCoins(-costo, { source: 'tienda', idempotencyKey: txId + ':pago' });
+
+        // Busca cómo descuenta monedas tu bts-api.js
+        if (typeof api.spendCoins === 'function') {
+          await api.spendCoins(costo, { source: 'tienda', idempotencyKey: txId + ':pago' });
+        } else if (typeof api.removeCoins === 'function') {
+          await api.removeCoins(costo, { source: 'tienda', idempotencyKey: txId + ':pago' });
+        } else if (typeof api.buyPack === 'function') {
+          await api.buyPack(tipo, costo, { source: 'tienda', idempotencyKey: txId });
+          await cargarSaldo();
+          msgEl.textContent = `✅ ¡Compraste ${nombre}! Ya está en tu álbum.`;
+          return;
+        } else {
+          // Si no tiene función de gasto, muestra en pantalla qué funciones existen en bts-api.js
+          const metodos = Object.keys(api).join(', ');
+          throw new Error('Métodos disponibles en tu API: ' + metodos);
+        }
+
         if (api.addPacks) {
           await api.addPacks(cantidad, tipo, { source: 'tienda', idempotencyKey: txId + ':sobre' });
         }
         await cargarSaldo();
         msgEl.textContent = `✅ ¡Compraste ${nombre}! Ya está en tu álbum.`;
       } catch (e) {
-        msgEl.textContent = 'Error en la compra: ' + e.message;
+        msgEl.textContent = 'Aviso: ' + e.message;
       }
     };
   </script>
