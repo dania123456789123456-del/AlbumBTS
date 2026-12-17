@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sala Arcade · BTS Album</title>
+  <style>
+    :root { --bg: oklch(.965 .014 304); --fg: oklch(.34 .065 307); --primary: oklch(.37 .12 308); --card: oklch(.98 .005 304); }
+    body { background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; padding: 24px; max-width: 600px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .grid { display: grid; gap: 14px; }
+    .game-card { background: var(--card); padding: 18px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .btn { background: var(--primary); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h2>Sala Arcade</h2>
+      <p>Monedas: <strong id="wallet-coins">...</strong> 🪙</p>
+    </div>
+    <a class="btn" href="../index.html#/album">Ir al Álbum</a>
+  </header>
+
+  <div class="grid" id="lista-juegos"></div>
+
+  <script type="module">
+    import { BTSAlbum } from '../js/bts-api.js';
+
+    // AQUÍ AGREGAS TODOS LOS JUEGOS QUE QUIERAS:
+    const JUEGOS = [
+      { nombre: 'Puzzle & Action: Tant-R', consola: 'Sega Genesis', rom: 'tantr.gen', core: 'segaMD' },
+      // Ejemplo para cuando agregues más:
+      // { nombre: 'Super Mario World', consola: 'SNES', rom: 'mario.sfc', core: 'snes' },
+      // { nombre: 'Metal Slug', consola: 'Arcade', rom: 'mslug.zip', core: 'fbneo' }
+    ];
+
+    try {
+      await BTSAlbum.getInventory();
+      const wallet = await BTSAlbum.getWallet();
+      document.getElementById('wallet-coins').textContent = wallet.coins;
+    } catch (e) {
+      document.getElementById('wallet-coins').textContent = '0';
+    }
+
+    const contenedor = document.getElementById('lista-juegos');
+    JUEGOS.forEach(juego => {
+      const url = `jugar.html?rom=${encodeURIComponent(juego.rom)}&core=${juego.core}&nombre=${encodeURIComponent(juego.nombre)}`;
+      contenedor.innerHTML += `
+        <div class="game-card">
+          <div>
+            <strong>${juego.nombre}</strong><br>
+            <small>${juego.consola}</small>
+          </div>
+          <a class="btn" href="${url}">Jugar</a>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
