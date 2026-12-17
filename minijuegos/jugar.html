@@ -179,6 +179,7 @@
   }
   #hud, .hud, .arcade-hud {
     z-index: 50 !important;
+    pointer-events: none !important;
   }
   #panel {
     z-index: 200 !important;
@@ -680,7 +681,6 @@
       window.EJS_startOnLoaded = true;
       window.EJS_language = 'es-ES';
       window.EJS_VirtualGamepadSettings = [];
-      window.EJS_defaultControls = {};
 
       const s = document.createElement('script');
       s.src = window.EJS_pathtodata + 'loader.js';
