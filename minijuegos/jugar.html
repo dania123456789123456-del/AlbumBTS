@@ -163,28 +163,16 @@
     #toast { position: fixed; z-index: 120; left: 50%; bottom: 14%; transform: translateX(-50%); background: rgba(0,0,0,.8); border: 1px solid #ffffff44; padding: 9px 16px; border-radius: 14px; font-size: .82rem; }
   </style>
   <style>
-  #game, #game canvas {
+  #game {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
     z-index: 1 !important;
     display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    object-fit: fill !important;
+    overflow: hidden !important;
   }
-  .ejs_virtualGamepad_parent, [class*="ejs_virtualGamepad"] {
-    display: none !important;
-  }
-  #hud, .hud, .arcade-hud {
-    z-index: 50 !important;
-    pointer-events: none !important;
-  }
-  #panel {
-    z-index: 200 !important;
-  }
-  .ejs_parent, .ejs_game, #game canvas {
+  #game canvas {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
@@ -192,11 +180,25 @@
     max-width: none !important;
     max-height: none !important;
     object-fit: fill !important;
-    transform: none !important;
+    transform: scaleX(1.36) !important;
+    transform-origin: center center !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .ejs_virtualGamepad_parent, [class*="ejs_virtualGamepad"] {
+    display: none !important;
   }
   .ejs_menu_bar {
     opacity: 0 !important;
     pointer-events: none !important;
+  }
+  #hud, .hud, .arcade-hud {
+    z-index: 50 !important;
+    pointer-events: none !important;
+  }
+  #panel {
+    z-index: 200 !important;
   }
   </style>
 </head>
@@ -685,7 +687,7 @@
       } catch (e) { /* bloqueo no disponible: se muestra el aviso de girar */ }
     }
 
-            function loadEmulator() {
+                function loadEmulator() {
       window.EJS_player = '#game';
       window.EJS_core = urlParams.get('core') || 'segaMD';
       window.EJS_gameName = urlParams.get('nombre') || 'Arcade';
@@ -695,17 +697,21 @@
       window.EJS_startOnLoaded = true;
       window.EJS_language = 'es-ES';
       window.EJS_VirtualGamepadSettings = [];
+      window.EJS_defaultOptions = {
+        'shader': 'disabled',
+        'aspect-ratio': 'Full'
+      };
 
       const s = document.createElement('script');
       s.src = window.EJS_pathtodata + 'loader.js';
       s.onerror = () => toast('No se pudo cargar EmulatorJS (revisa tu conexión)');
       document.body.appendChild(s);
-        }
+    }
 
     $('#btn-jugar').addEventListener('click', () => {
       document.body.classList.add('playing');
       $('#start').hidden = true;
-      loadEmulator();      // dentro del gesto del usuario (audio habilitado)
+      loadEmulator(); // dentro del gesto del usuario (audio habilitado)
       enterFullscreen();
     });
   })();
