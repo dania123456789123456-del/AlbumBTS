@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tienda · BTS Album</title>
+  <style>
+    :root { --bg: oklch(.965 .014 304); --fg: oklch(.34 .065 307); --primary: oklch(.37 .12 308); --card: oklch(.98 .005 304); }
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--fg); padding: 24px; max-width: 600px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .wallet-badge { background: var(--card); padding: 8px 16px; border-radius: 20px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .nav-btns { display: flex; gap: 10px; margin-bottom: 24px; }
+    .btn { background: var(--primary); color: #fff; text-decoration: none; border: 0; padding: 10px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    .btn-sec { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .grid { display: grid; gap: 14px; }
+    .item-card { background: var(--card); padding: 18px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    #mensaje { margin-top: 16px; text-align: center; font-weight: bold; min-height: 24px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Tienda</h2>
+    <div class="wallet-badge">Saldo: <span id="saldo-coins">...</span> 🪙</div>
+  </header>
+
+  <div class="nav-btns">
+    <a class="btn btn-sec" href="index.html">⬅ Volver a Juegos</a>
+    <a class="btn" href="../index.html#/album">Ir al Álbum</a>
+  </div>
+
+  <div class="grid">
+    <div class="item-card">
+      <div>
+        <strong>Sobre Clásico (x1)</strong><br>
+        <small>Se envía directo a tu álbum</small>
+      </div>
+      <button class="btn" onclick="comprarSobre(25, 'clasico', 'Sobre Clásico')">Comprar · 25 🪙</button>
+    </div>
+
+    <div class="item-card">
+      <div>
+        <strong>Pack 3 Sobres Clásicos</strong><br>
+        <small>Ahorra monedas en paquete</small>
+      </div>
+      <button class="btn" onclick="comprarSobre(65, 'clasico', 'Pack 3 Sobres', 3)">Comprar · 65 🪙</button>
+    </div>
+  </div>
+
+  <p id="mensaje"></p>
+
+  <script type="module">
+    let api = null;
+    const saldoEl = document.getElementById('saldo-coins');
+    const msgEl = document.getElementById('mensaje');
+
+    async function cargarSaldo() {
+      try {
+        const mod = await import('../js/bts-api.js');
+        api = mod.BTSAlbum || mod.default || window.BTSAlbum;
+        if (api) {
+          if (api.getInventory) await api.getInventory();
+          const wallet = await api.getWallet();
+          saldoEl.textContent = wallet?.coins ?? 0;
+        }
+      } catch (e) {
+        saldoEl.textContent = '0';
+      }
+    }
+
+    await cargarSaldo();
+
+    window.comprarSobre = async (costo, tipo, nombre, cantidad = 1) => {
+      if (!api) return;
+      msgEl.textContent = 'Procesando compra...';
+      try {
+        const wallet = await api.getWallet();
+        if ((wallet?.coins ?? 0) < costo) {
+          msgEl.textContent = '❌ No tienes suficientes monedas.';
+          return;
+        }
+        const txId = 'compra-' + Date.now();
+        // Descuenta monedas (pasando valor negativo) y agrega el sobre al álbum
+        await api.addCoins(-costo, { source: 'tienda', idempotencyKey: txId + ':pago' });
+        if (api.addPacks) {
+          await api.addPacks(cantidad, tipo, { source: 'tienda', idempotencyKey: txId + ':sobre' });
+        }
+        await cargarSaldo();
+        msgEl.textContent = `✅ ¡Compraste ${nombre}! Ya está en tu álbum.`;
+      } catch (e) {
+        msgEl.textContent = 'Error en la compra: ' + e.message;
+      }
+    };
+  </script>
+
+</body>
+</html>
