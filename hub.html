@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Hub Principal · BTS Universe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; user-select: none; }
+    html, body { width: 100vw; height: 100vh; overflow: hidden; background: radial-gradient(circle at center, #2a1845 0%, #0d0914 100%); color: #fff; }
+
+    /* Lienzo 3D de fondo */
+    #canvas-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
+
+    /* Aviso si el teléfono está en vertical */
+    #rotate-warning {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(13, 9, 20, 0.96); flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; padding: 24px; gap: 14px;
+    }
+    @media (orientation: portrait) {
+      #rotate-warning { display: flex; }
+    }
+
+    /* Barra superior con monedas y botón pantalla completa */
+    .topbar {
+      position: fixed; top: 14px; left: 18px; right: 18px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .badge {
+      pointer-events: auto; background: rgba(25, 18, 40, 0.8);
+      border: 1.5px solid rgba(255, 215, 0, 0.5); padding: 8px 16px;
+      border-radius: 20px; font-weight: bold; font-size: 0.95rem; color: #ffd700;
+      backdrop-filter: blur(6px);
+    }
+    .btn-fs {
+      pointer-events: auto; background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3); padding: 8px 14px;
+      border-radius: 16px; font-size: 0.8rem; cursor: pointer;
+    }
+
+    /* Botones flotantes alrededor del personaje 3D */
+    .floating-nav {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+    }
+    .nav-btn {
+      pointer-events: auto; position: absolute; text-decoration: none; color: #fff;
+      background: rgba(45, 25, 80, 0.85); border: 2px solid #a29bfe;
+      padding: 14px 22px; border-radius: 24px; font-weight: bold; font-size: 1rem;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(162, 155, 254, 0.3);
+      transition: transform 0.15s, background 0.15s;
+      animation: float 3s ease-in-out infinite;
+    }
+    .nav-btn:active { transform: scale(0.92); background: #6c5ce7; }
+
+    /* Posiciones alrededor del centro en horizontal */
+    #btn-album  { top: 32%; left: 10%; animation-delay: 0s; }
+    #btn-tienda { top: 62%; left: 14%; animation-delay: 0.6s; }
+    #btn-juegos { top: 46%; right: 10%; animation-delay: 1.2s; border-color: #00e676; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Aviso para girar a horizontal -->
+  <div id="rotate-warning">
+    <span style="font-size: 2.5rem;">📱🔄</span>
+    <h3>Gira tu pantalla en horizontal</h3>
+    <p style="color:#bbb; font-size:0.9rem;">Para explorar el Hub 3D, coloca tu dispositivo en modo horizontal.</p>
+  </div>
+
+  <!-- Lienzo donde se dibuja el personaje 3D -->
+  <canvas id="canvas-3d"></canvas>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="badge">Monedas: <span id="hub-coins">...</span> 🪙</div>
+    <button class="btn-fs" id="btn-fullscreen">⛶ Pantalla Completa</button>
+  </div>
+
+  <!-- Iconos / Botones flotantes -->
+  <div class="floating-nav">
+    <a id="btn-album" class="nav-btn" href="index.html#/album">📖 Álbum</a>
+    <a id="btn-tienda" class="nav-btn" href="minijuegos/tienda.html">🛍️ Tienda</a>
+    <a id="btn-juegos" class="nav-btn" href="minijuegos/index.html">🎮 Juegos</a>
+  </div>
+
+  <!-- Conexión con billetera de BTSAlbum -->
+  <script type="module">
+    try {
+      const mod = await import('./js/bts-api.js');
+      const api = mod.BTSAlbum || mod.default || window.BTSAlbum;
+      if (api) {
+        if (api.getInventory) await api.getInventory();
+        const wallet = await api.getWallet();
+        document.getElementById('hub-coins').textContent = wallet?.coins ?? 0;
+      } else {
+        document.getElementById('hub-coins').textContent = '0';
+      }
+    } catch (e) {
+      document.getElementById('hub-coins').textContent = '0';
+    }
+  </script>
+
+  <!-- Motor 3D (Three.js) con personaje base interactivo -->
+  <script type="module">
+    import * as THREE from 'https://unpkg.com';
+
+    const canvas = document.getElementById('canvas-3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.4, 4.5);
+
+    // Luces
+    const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+    scene.add(ambient);
+    const dirLight = new THREE.DirectionalLight(0xd8b4fe, 1.8);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
+
+    // Grupo del Personaje 3D (Placeholder listo para reemplazar por tu modelo .glb)
+    const character = new THREE.Group();
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.35 });
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.4 });
+    const eyeMat  = new THREE.MeshBasicMaterial({ color: 0x1e1b4b });
+
+    // Torso
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), bodyMat);
+    body.position.y = 0.85;
+    character.add(body);
+
+    // Cabeza
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), headMat);
+    head.position.y = 1.75;
+    character.add(head);
+
+    // Ojos
+    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), eyeMat);
+    eyeL.position.set(-0.14, 1.78, 0.38);
+    const eyeR = eyeL.clone();
+    eyeR.position.x = 0.14;
+    character.add(eyeL, eyeR);
+
+    // Plataforma flotante bajo el personaje
+    const ring = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.85, 0.95, 0.12, 32),
+      new THREE.MeshStandardMaterial({ color: 0x4c1d95, metalness: 0.5, roughness: 0.3 })
+    );
+    ring.position.y = 0.1;
+    character.add(ring);
+
+    scene.add(character);
+
+    // Permitir girar al personaje arrastrando con el dedo
+    let isDragging = false, prevX = 0;
+    window.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      character.rotation.y += (e.clientX - prevX) * 0.012;
+      prevX = e.clientX;
+    });
+
+    // Botón pantalla completa + horizontal
+    document.getElementById('btn-fullscreen').onclick = async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+          if (screen.orientation?.lock) await screen.orientation.lock('landscape').catch(() => {});
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (e) {}
+    };
+
+    // Ajustar tamaño al girar pantalla
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animación continua
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      if (!isDragging) character.rotation.y += 0.006;
+      character.position.y = Math.sin(t * 2) * 0.06;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
