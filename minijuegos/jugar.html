@@ -33,9 +33,7 @@
     <div id="game-container"><div id="game"></div></div>
   </div>
 
-  <script type="module">
-    import { BTSAlbum } from '../js/bts-api.js';
-
+    <script type="module">
     const params = new URLSearchParams(window.location.search);
     const romFile = params.get('rom') || 'tantr.gen';
 
@@ -44,14 +42,22 @@
     const btnCobrar = document.getElementById('btn-cobrar');
 
     let monedasGanadas = 0;
+    let api = null;
     const sessionId = 'arcade-' + romFile + '-' + Date.now();
 
     try {
-      await BTSAlbum.getInventory();
-      const wallet = await BTSAlbum.getWallet();
-      albumCoinsEl.textContent = wallet.coins;
+      const mod = await import('../js/bts-api.js');
+      api = mod.BTSAlbum || mod.default || window.BTSAlbum;
+      if (api) {
+        if (api.getInventory) await api.getInventory();
+        const wallet = await api.getWallet();
+        albumCoinsEl.textContent = wallet?.coins ?? 0;
+      } else {
+        albumCoinsEl.textContent = '0';
+      }
     } catch (e) {
       albumCoinsEl.textContent = '0';
+      console.warn('Error conectando API:', e);
     }
 
     let segundos = 0;
@@ -69,19 +75,18 @@
       btnCobrar.disabled = true;
       btnCobrar.textContent = 'Guardando...';
       try {
-        if (monedasGanadas > 0) {
-          await BTSAlbum.addCoins(monedasGanadas, {
+        if (monedasGanadas > 0 && api && api.addCoins) {
+          await api.addCoins(monedasGanadas, {
             source: 'arcade-' + romFile,
             idempotencyKey: sessionId
           });
         }
       } catch (e) {
-        console.error(e);
+        console.error('Error guardando monedas:', e);
       }
-      window.location.href = 'index.html'; // Vuelve al menú de juegos
+      window.location.href = 'index.html';
     };
-  </script>
-
+    </script>
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     window.EJS_player = '#game';
