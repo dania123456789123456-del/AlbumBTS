@@ -58,8 +58,8 @@
       position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important;
       object-fit: fill !important; border: 0 !important; margin: 0 !important; image-rendering: auto;
     }
-    /* Ocultar controles y menús nativos de EmulatorJS */
-    [class*="ejs_virtualGamepad"], [class*="ejs_menu"] { display: none !important; }
+    /* Ocultar solo el gamepad virtual nativo de EmulatorJS (la pantalla de carga y los mensajes quedan visibles) */
+    .ejs_virtualGamepad_parent { display: none !important; }
 
     /* ---------- Capa HUD ---------- */
     body:not(.playing) #hud, body:not(.playing) #pad, body:not(.playing) #game-container { display: none; }
@@ -666,8 +666,14 @@
         screenshot: false, cacheManager: false, exitEmulation: false, netplay: false,
         diskButton: false, contextMenuButton: false
       };
+      // Aviso si la ROM no está en la carpeta roms/ (ruta relativa a minijuegos/)
+      fetch(window.EJS_gameUrl, { method: 'HEAD' })
+        .then(r => { if (!r.ok) toast('No se encontró ' + window.EJS_gameUrl + ' (' + r.status + ')'); })
+        .catch(() => toast('No se pudo comprobar ' + window.EJS_gameUrl));
+
       const s = document.createElement('script');
-      s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+      s.src = window.EJS_pathtodata + 'loader.js';
+      s.onerror = () => toast('No se pudo cargar EmulatorJS (revisa tu conexión)');
       document.body.appendChild(s);
     }
 
