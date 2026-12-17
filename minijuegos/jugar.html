@@ -670,7 +670,7 @@
       } catch (e) { /* bloqueo no disponible: se muestra el aviso de girar */ }
     }
 
-        function loadEmulator() {
+            function loadEmulator() {
       window.EJS_player = '#game';
       window.EJS_core = urlParams.get('core') || 'segaMD';
       window.EJS_gameName = urlParams.get('nombre') || 'Arcade';
@@ -682,24 +682,10 @@
       window.EJS_VirtualGamepadSettings = [];
       window.EJS_defaultControls = {};
 
-      // Aviso si la ROM no está en la carpeta roms/
-      fetch(window.EJS_gameUrl, { method: 'HEAD' })
-        .then(r => { if (!r.ok) toast('No se encontró ' + window.EJS_gameUrl + ' (' + r.status + ')'); })
-        .catch(() => toast('No se pudo comprobar ' + window.EJS_gameUrl));
-
       const s = document.createElement('script');
       s.src = window.EJS_pathtodata + 'loader.js';
       s.onerror = () => toast('No se pudo cargar EmulatorJS (revisa tu conexión)');
       document.body.appendChild(s);
-
-      // Si EmulatorJS muestra un botón interno de arranque, lo pulsa solo
-      const autoStart = setInterval(() => {
-        const startBtn = document.querySelector('#game button, .ejs_start_button');
-        if (startBtn) startBtn.click();
-        if (window.EJS_emulator && window.EJS_emulator.gameManager) {
-          clearInterval(autoStart);
-        }
-      }, 400);
         }
 
     $('#btn-jugar').addEventListener('click', () => {
