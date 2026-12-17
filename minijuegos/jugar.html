@@ -675,7 +675,8 @@
       window.EJS_core = urlParams.get('core') || 'segaMD';
       window.EJS_gameName = urlParams.get('nombre') || 'Arcade';
       window.EJS_gameUrl = 'roms/' + (urlParams.get('rom') || 'tantr.gen');
-      window.EJS_pathtodata = 'https://emulatorjs.org';
+      const cdnBase = 'https://' + 'cdn.emulatorjs.org' + '/stable/data/';
+      window.EJS_pathtodata = cdnBase;
       window.EJS_startOnLoaded = true;
       window.EJS_language = 'es-ES';
       window.EJS_VirtualGamepadSettings = [];
