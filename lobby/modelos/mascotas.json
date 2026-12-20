@@ -1,4 +1,5 @@
 [
   { "nombre": "Perrito", "archivo": "mascota1.glb" },
-  { "nombre": "Gatito", "archivo": "mascota2.glb" }
+  { "nombre": "Gatito", "archivo": "mascota2.glb" }, 
+  { "nombre": "Perro Shiba", "archivo": "Perro Shiba.glb"}
 ]
