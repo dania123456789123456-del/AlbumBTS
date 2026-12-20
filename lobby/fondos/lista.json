@@ -1,0 +1,4 @@
+[
+  { "nombre": "Playa Tropical", "archivo": "fondo1.jpg", "modo": "dia" },
+  { "nombre": "Ciudad Nocturna", "archivo": "fondo2.jpg", "modo": "noche" }
+]
