@@ -1,0 +1,32 @@
+name: Extraer Lobby
+
+on:
+  push:
+    paths:
+      - 'lobby-bts-github-pages.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Descomprimir solo el Lobby
+        run: |
+          if [ -f "lobby-bts-github-pages.zip" ]; then
+            rm -rf lobby LEEME.md
+            unzip -o lobby-bts-github-pages.zip
+            rm -f lobby-bts-github-pages.zip LEEME.md
+          fi
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Instalar carpeta lobby" || exit 0
+          git push
