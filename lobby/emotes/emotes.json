@@ -1,0 +1,10 @@
+[
+  { "id": "disco", "nombre": "Disco", "archivo": "disco.glb", "icono": "🕺" },
+  { "id": "baile", "nombre": "Baile", "archivo": "baile.glb", "icono": "💃" },
+  { "id": "hiphop", "nombre": "Hiphop", "archivo": "hiphop.glb", "icono": "🎧" },
+  { "id": "fiesta", "nombre": "Fiesta", "archivo": "fiesta.glb", "icono": "🎉" },
+  { "id": "silly", "nombre": "Silly", "archivo": "silly.glb", "icono": "🤪" },
+  { "id": "victory", "nombre": "Victory", "archivo": "victory.glb", "icono": "✌️" },
+  { "id": "wave", "nombre": "Wave", "archivo": "wave.glb", "icono": "👋" },
+  { "id": "aplausos", "nombre": "Aplausos", "archivo": "aplausos.glb", "icono": "👏" }
+]
