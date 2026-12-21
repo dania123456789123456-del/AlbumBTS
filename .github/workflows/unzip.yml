@@ -1,36 +1,30 @@
-name: Descomprimir BTS.zip
+name: Restaurar repositorio completo
 
 on:
   push:
     paths:
       - 'BTS.zip'
-  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  unzip:
+  restaurar:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar código del repositorio
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Limpiar repositorio y descomprimir nuevo ZIP
+      - name: Limpiar archivos mezclados y extraer respaldo
         run: |
-          if [ -f "BTS.zip" ]; then
-            find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' ! -name 'BTS.zip' -exec rm -rf {} +
-            unzip -o BTS.zip -d .
-            rm BTS.zip
-          else
-            echo "No se encontró el archivo BTS.zip"
-            exit 1
-          fi
+          find . -maxdepth 1 ! -name '.' ! -name '.git' ! -name '.github' ! -name 'BTS.zip' -exec rm -rf {} +
+          unzip -o BTS.zip
+          rm -f BTS.zip
 
-      - name: Subir archivos descomprimidos
+      - name: Guardar restauracion
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
           git add -A
-          git commit -m "Reemplazar proyecto con nuevo BTS.zip" || exit 0
+          git diff --cached --quiet || git commit -m "Restaurar repositorio limpio"
           git push
