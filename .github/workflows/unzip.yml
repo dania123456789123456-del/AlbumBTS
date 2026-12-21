@@ -15,9 +15,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Volver exactamente al commit c9d6273
+      - name: Restaurar archivos al estado de c9d6273 sin tocar workflows
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git reset --hard c9d6273
-          git push --force origin main
+          git rm -rf --ignore-unmatch .
+          git checkout c9d6273 -- .
+          git checkout HEAD -- .github
+          git add -A
+          git commit -m "Restaurar proyecto limpio al estado c9d6273"
+          git push origin main
