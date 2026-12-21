@@ -1,9 +1,7 @@
-name: Restaurar repositorio completo
+name: Restaurar commit anterior
 
 on:
-  push:
-    paths:
-      - 'BTS.zip'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,19 +10,14 @@ jobs:
   restaurar:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar repositorio
+      - name: Descargar historial de Git
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Limpiar archivos mezclados y extraer respaldo
-        run: |
-          find . -maxdepth 1 ! -name '.' ! -name '.git' ! -name '.github' ! -name 'BTS.zip' -exec rm -rf {} +
-          unzip -o BTS.zip
-          rm -f BTS.zip
-
-      - name: Guardar restauracion
+      - name: Volver exactamente al commit c9d6273
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Restaurar repositorio limpio"
-          git push
+          git reset --hard c9d6273
+          git push --force origin main
