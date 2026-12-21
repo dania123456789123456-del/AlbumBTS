@@ -1,5 +1,5 @@
 [
-  { "id": "disco", "nombre": "Disco", "archivo": "disco.glb", "icono": "🕺" },
+  { "id": "disco", "nombre": "Disco", "archivo": "disco.glb", "icono": "🕺", "audio": "audio/BTS.mp3" },
   { "id": "baile", "nombre": "Baile", "archivo": "baile.glb", "icono": "💃" },
   { "id": "hiphop", "nombre": "Hiphop", "archivo": "hiphop.glb", "icono": "🎧" },
   { "id": "fiesta", "nombre": "Fiesta", "archivo": "fiesta.glb", "icono": "🎉" },
